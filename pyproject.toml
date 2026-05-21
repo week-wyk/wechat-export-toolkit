@@ -1,0 +1,20 @@
+[project]
+name = "wechat-export-toolkit"
+version = "0.1.0"
+description = "Standalone WeChat 4.x database decrypt and identified TXT export toolkit"
+requires-python = ">=3.10"
+readme = "README.md"
+
+[project.scripts]
+wechat-decrypt-v4 = "wechat_export_toolkit.cli.decrypt_v4:main"
+wechat-export-txt = "wechat_export_toolkit.cli.export_txt_identified:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+wechat_export_toolkit = [
+  "vendor/wxManager/decrypt/*.json",
+  "vendor/wxManager/parser/util/protocbuf/*.proto",
+  "vendor/wxManager/parser/util/protocbuf/*.md",
+]
